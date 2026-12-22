@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#176b45">
+<title>ইসলাহুল উম্মাহ মাদরাসা | মৌখিক পরীক্ষা</title><link rel="manifest" href="./manifest.webmanifest">
+<style>
+:root{--green:#176b45;--green2:#e8f4ed;--ink:#17231c;--muted:#64736a;--line:#dce6df;--bg:#f5f8f6;--white:#fff;--red:#b42318;--amber:#9a6700}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Bengali","SolaimanLipi",sans-serif}
+header{background:var(--green);color:white;padding:18px max(16px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:20px;margin:0}header p{margin:4px 0 0;font-size:13px;opacity:.9}
+button,.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--green);color:white;font:inherit;cursor:pointer}
+button.secondary{background:#edf3ef;color:var(--ink);border:1px solid var(--line)}button.danger{background:#fff0ef;color:var(--red);border:1px solid #ffd1cc}
+button:disabled{opacity:.45;cursor:not-allowed}
+.wrap{max-width:1120px;margin:22px auto;padding:0 16px}.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:18px}.tabs button{white-space:nowrap;background:#e8efea;color:#244432}.tabs button.active{background:var(--green);color:white}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 2px 8px #173d2410}
+h2{font-size:19px;margin:0 0 14px}h3{font-size:16px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}
+label{font-size:13px;color:var(--muted)}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd8cf;border-radius:8px;background:white;font:inherit;color:var(--ink)}textarea{min-height:76px;resize:vertical}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.between{justify-content:space-between}.muted{color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:var(--green2);padding:14px;border-radius:10px}.stat b{display:block;font-size:24px;color:var(--green)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f0f5f1}
+.pill{display:inline-block;border-radius:99px;padding:4px 9px;font-size:12px;background:#edf3ef}.good{background:#e5f5eb;color:#176b45}.warn{background:#fff4d6;color:#805b00}.bad{background:#ffedeb;color:#a52a20}
+.question{border:1px solid var(--line);border-radius:10px;padding:13px;margin:12px 0}.question .grid{grid-template-columns:1fr 140px 140px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.hidden{display:none!important}.student-card{border:1px solid var(--line);border-radius:10px;padding:12px;margin:9px 0}.empty{padding:25px;text-align:center;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.question .grid{grid-template-columns:1fr 1fr}.question .field:first-child{grid-column:1/-1}header h1{font-size:17px}table{font-size:12px}th,td{padding:7px}}
+@media print{header,.tabs,.no-print,footer{display:none!important}body{background:white}.wrap{max-width:none;margin:0;padding:0}.panel{box-shadow:none;border:0;padding:0}.print-page{break-after:page}table{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div><h1>ইসলাহুল উম্মাহ মাদরাসা</h1><p>মৌখিক পরীক্ষা ও মূল্যায়ন ব্যবস্থাপনা</p></div><span class="pill" style="background:#ffffff22;color:white">প্রাথমিক অফলাইন সংস্করণ</span></header>
+<main class="wrap">
+<nav class="tabs no-print" id="tabs">
+<button class="active" data-view="dashboard">ড্যাশবোর্ড</button><button data-view="setup">পরীক্ষা ও প্রশ্ন</button><button data-view="students">শিক্ষার্থী</button><button data-view="evaluate">মূল্যায়ন</button><button data-view="report">রিপোর্ট / PDF</button>
+</nav>
+<section id="dashboard" class="view">
+<div class="panel"><h2>ড্যাশবোর্ড</h2><p class="muted">পরীক্ষা নির্বাচন করলে সেই পরীক্ষার শিক্ষার্থী, নম্বর ও মন্তব্য দেখা যাবে।</p>
+<div class="field"><label>পরীক্ষা নির্বাচন</label><select id="dashExam"></select></div><div class="stats" style="margin-top:14px"><div class="stat"><b id="totalStudents">0</b><span>মোট শিক্ষার্থী</span></div><div class="stat"><b id="doneStudents">0</b><span>পরীক্ষা সম্পন্ন</span></div><div class="stat"><b id="avgMark">—</b><span>গড় নম্বর</span></div></div></div>
+<div class="panel"><div class="row between"><h2>শিক্ষার্থীদের ফলাফল</h2><button class="secondary no-print" onclick="go('students')">শিক্ষার্থী যোগ</button></div><div id="dashList"></div></div>
+</section>
+<section id="setup" class="view hidden">
+<div class="panel"><h2>নতুন পরীক্ষা তৈরি</h2><div class="grid">
+<div class="field"><label>পরীক্ষার নাম</label><input id="examName" placeholder="যেমন: বার্ষিক পরীক্ষা ২০২৬"></div>
+<div class="field"><label>শ্রেণি</label><select id="examClass"><option>প্লে</option><option>নার্সারি</option><option>নূরানী</option><option>নাজেরা</option></select></div>
+<div class="field"><label>বিষয়</label><input id="examSubject" placeholder="যেমন: আরবি দোয়া ও মাসয়ালা"></div>
+<div class="field"><label>পরীক্ষার তারিখ</label><input id="examDate" type="date"></div>
+</div><div class="actions"><button onclick="createExam()">পরীক্ষা তৈরি</button></div></div>
+<div class="panel"><h2>প্রশ্ন যুক্ত / সম্পাদনা</h2><p class="muted">প্রথমে পরীক্ষা নির্বাচন করুন। প্রশ্ন একবার যুক্ত করলে ওই পরীক্ষার প্রত্যেক শিক্ষার্থীর মূল্যায়ন পাতায় একই প্রশ্ন আসবে।</p>
+<div class="field"><label>পরীক্ষা</label><select id="questionExam"></select></div><div class="grid" style="margin-top:12px">
+<div class="field full"><label>প্রশ্ন</label><textarea id="questionText" placeholder="প্রশ্ন লিখুন"></textarea></div>
+<div class="field"><label>সর্বনিম্ন নম্বর</label><input id="questionMin" type="number" min="0" value="0"></div>
+<div class="field"><label>সর্বোচ্চ নম্বর</label><input id="questionMax" type="number" min="0" value="10"></div>
+</div><div class="actions"><button onclick="addQuestion()">প্রশ্ন যুক্ত করুন</button></div><div id="questionList"></div></div>
+<div class="panel"><h2>পরীক্ষার তালিকা</h2><div id="examList"></div></div>
+</section>
+<section id="students" class="view hidden">
+<div class="panel"><h2>শিক্ষার্থী যুক্ত করুন</h2><div class="field"><label>পরীক্ষা নির্বাচন</label><select id="studentExam"></select></div><div class="grid" style="margin-top:12px">
+<div class="field"><label>শিক্ষার্থীর নাম</label><input id="studentName" placeholder="পূর্ণ নাম"></div><div class="field"><label>রোল</label><input id="studentRoll" placeholder="রোল নম্বর"></div>
+</div><div class="actions"><button onclick="addStudent()">শিক্ষার্থী সংরক্ষণ</button></div></div>
+<div class="panel"><h2>শিক্ষার্থীর তালিকা</h2><div class="field"><label>পরীক্ষা নির্বাচন</label><select id="studentListExam"></select></div><div id="studentList"></div></div>
+</section>
+<section id="evaluate" class="view hidden">
+<div class="panel"><h2>শিক্ষার্থীর মৌখিক পরীক্ষা</h2><div class="grid">
+<div class="field"><label>পরীক্ষা</label><select id="evalExam"></select></div><div class="field"><label>শিক্ষার্থী</label><select id="evalStudent"></select></div>
+</div><div id="evaluationForm"></div></div>
+</section>
+<section id="report" class="view hidden">
+<div class="panel"><h2>ফলাফল ও PDF</h2><div class="field"><label>পরীক্ষা নির্বাচন</label><select id="reportExam"></select></div>
+<div class="actions no-print"><button onclick="printReport()">সকল শিক্ষার্থীর রিপোর্ট PDF / প্রিন্ট</button><button class="secondary" onclick="downloadCSV()">CSV ডাউনলোড</button></div><div id="reportContent"></div></div>
+</section>
+</main><footer>প্রাথমিক সংস্করণ • তথ্য এই ব্রাউজারের ডিভাইসেই সংরক্ষিত হয়</footer>
+<script>
+const KEY='iu_oral_exam_v1';let db=JSON.parse(localStorage.getItem(KEY)||'{"exams":[]}');
+const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(db));refresh()}
+function exam(id){return db.exams.find(x=>x.id===id)}
+function selected(id){return $(id)?.value}
+function go(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==v));document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='evaluate')loadEvalStudents();if(v==='report')renderReport()}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.view));
+function fillSelect(id,chosen){let el=$(id);if(!el)return;let old=chosen||el.value;el.innerHTML='<option value="">— পরীক্ষা নির্বাচন —</option>'+db.exams.map(e=>`<option value="${e.id}">${esc(e.name)} — ${esc(e.cls)} / ${esc(e.subject)}</option>`).join('');if(db.exams.some(e=>e.id===old))el.value=old}
+function refresh(){['dashExam','questionExam','studentExam','studentListExam','evalExam','reportExam'].forEach(id=>fillSelect(id));renderDash();renderQuestions();renderExams();renderStudents();renderReport();loadEvalStudents()}
+function createExam(){let name=$('examName').value.trim(),cls=$('examClass').value,subject=$('examSubject').value.trim();if(!name||!subject)return alert('পরীক্ষার নাম ও বিষয় লিখুন।');db.exams.push({id:crypto.randomUUID(),name,cls,subject,date:$('examDate').value,questions:[],students:[]});$('examName').value='';$('examSubject').value='';save();$('questionExam').value=db.exams.at(-1).id;renderQuestions()}
+function renderExams(){$('examList').innerHTML=db.exams.length?db.exams.map(e=>`<div class="student-card row between"><div><b>${esc(e.name)}</b><div class="muted">${esc(e.cls)} • ${esc(e.subject)} • ${e.students.length} জন</div></div><button class="danger no-print" onclick="deleteExam('${e.id}')">মুছুন</button></div>`).join(''):'<div class="empty">এখনো কোনো পরীক্ষা তৈরি হয়নি।</div>'}
+function deleteExam(id){if(confirm('পরীক্ষা ও এর সব তথ্য মুছে ফেলবেন?')){db.exams=db.exams.filter(e=>e.id!==id);save()}}
+function addQuestion(){let e=exam(selected('questionExam')),text=$('questionText').value.trim(),min=Number($('questionMin').value),max=Number($('questionMax').value);if(!e)return alert('পরীক্ষা নির্বাচন করুন।');if(!text||max<min||min<0)return alert('প্রশ্ন এবং সঠিক নম্বরসীমা দিন।');e.questions.push({id:crypto.randomUUID(),text,min,max});$('questionText').value='';save()}
+function renderQuestions(){let e=exam(selected('questionExam'));$('questionList').innerHTML=!e?'<div class="empty">পরীক্ষা নির্বাচন করুন।</div>':e.questions.length?e.questions.map((q,i)=>`<div class="student-card row between"><div><b>${i+1}. ${esc(q.text)}</b><div class="muted">নম্বর: ${q.min}–${q.max}</div></div><button class="danger no-print" onclick="deleteQuestion('${e.id}','${q.id}')">মুছুন</button></div>`).join(''):'<div class="empty">এই পরীক্ষায় প্রশ্ন যুক্ত হয়নি।</div>'}
+function deleteQuestion(eid,qid){let e=exam(eid);if(confirm('প্রশ্নটি মুছবেন?')){e.questions=e.questions.filter(q=>q.id!==qid);e.students.forEach(s=>delete s.answers[qid]);save()}}
+function addStudent(){let e=exam(selected('studentExam')),name=$('studentName').value.trim(),roll=$('studentRoll').value.trim();if(!e)return alert('পরীক্ষা নির্বাচন করুন।');if(!name||!roll)return alert('নাম ও রোল লিখুন।');if(e.students.some(s=>s.roll===roll))return alert('এই রোলটি ইতিমধ্যে আছে।');e.students.push({id:crypto.randomUUID(),name,roll,answers:{},overall:''});$('studentName').value='';$('studentRoll').value='';save()}
+function renderStudents(){let e=exam(selected('studentListExam'));$('studentList').innerHTML=!e?'<div class="empty">পরীক্ষা নির্বাচন করুন।</div>':e.students.length?e.students.map(s=>`<div class="student-card row between"><div><b>${esc(s.name)}</b><div class="muted">রোল: ${esc(s.roll)}</div></div><button class="danger no-print" onclick="deleteStudent('${e.id}','${s.id}')">মুছুন</button></div>`).join(''):'<div class="empty">শিক্ষার্থী যোগ করা হয়নি।</div>'}
+function deleteStudent(eid,sid){let e=exam(eid);if(confirm('শিক্ষার্থী ও তার মূল্যায়ন মুছবেন?')){e.students=e.students.filter(s=>s.id!==sid);save()}}
+function loadEvalStudents(){let e=exam(selected('evalExam'));let el=$('evalStudent'),old=el.value;el.innerHTML='<option value="">— শিক্ষার্থী নির্বাচন —</option>'+(e?e.students.map(s=>`<option value="${s.id}">${esc(s.roll)} — ${esc(s.name)}</option>`).join(''):'');if(e&&e.students.some(s=>s.id===old))el.value=old;renderEvaluation()}
+function renderEvaluation(){let e=exam(selected('evalExam')),s=e?.students.find(x=>x.id===selected('evalStudent'));if(!e||!s){$('evaluationForm').innerHTML='<div class="empty">পরীক্ষা ও শিক্ষার্থী নির্বাচন করুন।</div>';return}
+let total=e.questions.reduce((a,q)=>a+Number(s.answers[q.id]?.mark||0),0),max=e.questions.reduce((a,q)=>a+q.max,0);
+$('evaluationForm').innerHTML=`<div class="student-card"><div class="row between"><div><b>${esc(s.name)}</b><div class="muted">রোল: ${esc(s.roll)} • ${esc(e.cls)}</div></div><div><b style="font-size:22px;color:var(--green)">${total} / ${max}</b></div></div></div>`+(e.questions.length?e.questions.map((q,i)=>{let a=s.answers[q.id]||{};return `<div class="question"><b>${i+1}. ${esc(q.text)}</b><div class="muted">নম্বরের সীমা: ${q.min}–${q.max}</div><div class="grid" style="margin-top:9px"><div class="field"><label>প্রাপ্ত নম্বর</label><input type="number" min="${q.min}" max="${q.max}" value="${a.mark??''}" placeholder="নম্বর" onchange="setMark('${e.id}','${s.id}','${q.id}',this.value)"></div><div class="field"><label>মূল্যায়ন</label><select onchange="setStatus('${e.id}','${s.id}','${q.id}',this.value)"><option value="">নির্বাচন</option><option ${a.status==='ভালো পারে'?'selected':''}>ভালো পারে</option><option ${a.status==='আংশিক পারে'?'selected':''}>আংশিক পারে</option><option ${a.status==='পারেনি'?'selected':''}>পারেনি</option></select></div><div class="field full"><label>প্রশ্নভিত্তিক মন্তব্য</label><textarea placeholder="এই প্রশ্ন সম্পর্কে মন্তব্য" onchange="setComment('${e.id}','${s.id}','${q.id}',this.value)">${esc(a.comment||'')}</textarea></div></div></div>`}).join(''):'<div class="empty">এই পরীক্ষায় প্রশ্ন নেই। আগে প্রশ্ন যুক্ত করুন।</div>')+`<div class="field"><label>সামগ্রিক মন্তব্য</label><textarea onchange="setOverall('${e.id}','${s.id}',this.value)" placeholder="শিক্ষার্থীর সামগ্রিক অগ্রগতি ও পরামর্শ">${esc(s.overall||'')}</textarea></div><div class="actions"><button onclick="markComplete('${e.id}','${s.id}')">পরীক্ষা সম্পন্ন হিসেবে সংরক্ষণ</button></div>`}
+function setMark(eid,sid,qid,v){let e=exam(eid),s=e.students.find(x=>x.id===sid),q=e.questions.find(x=>x.id===qid);if(v==='' ){s.answers[qid]??={};delete s.answers[qid].mark;save();return}let n=Number(v);if(!Number.isFinite(n)||n<q.min||n>q.max){alert(`নম্বর ${q.min} থেকে ${q.max} এর মধ্যে দিন।`);renderEvaluation();return}s.answers[qid]??={};s.answers[qid].mark=n;save()}
+function setStatus(eid,sid,qid,v){let s=exam(eid).students.find(x=>x.id===sid);s.answers[qid]??={};s.answers[qid].status=v;save()}
+function setComment(eid,sid,qid,v){let s=exam(eid).students.find(x=>x.id===sid);s.answers[qid]??={};s.answers[qid].comment=v;localStorage.setItem(KEY,JSON.stringify(db))}
+function setOverall(eid,sid,v){let s=exam(eid).students.find(x=>x.id===sid);s.overall=v;localStorage.setItem(KEY,JSON.stringify(db))}
+function markComplete(eid,sid){let s=exam(eid).students.find(x=>x.id===sid);s.completed=true;save();alert('মূল্যায়ন সংরক্ষিত হয়েছে।')}
+function score(e,s){return e.questions.reduce((a,q)=>a+Number(s.answers[q.id]?.mark||0),0)}
+function renderDash(){let e=exam(selected('dashExam'));if(!e){$('totalStudents').textContent='0';$('doneStudents').textContent='0';$('avgMark').textContent='—';$('dashList').innerHTML='<div class="empty">ড্যাশবোর্ড দেখতে পরীক্ষা তৈরি করুন বা নির্বাচন করুন।</div>';return}let done=e.students.filter(s=>s.completed).length,avg=e.students.length?Math.round(e.students.reduce((a,s)=>a+score(e,s),0)/e.students.length):0;$('totalStudents').textContent=e.students.length;$('doneStudents').textContent=done;$('avgMark').textContent=e.students.length?avg:'—';$('dashList').innerHTML=e.students.length?`<div style="overflow:auto"><table><thead><tr><th>নাম</th><th>রোল</th><th>মোট নম্বর</th><th>মন্তব্য</th><th>অবস্থা</th><th class="no-print">কাজ</th></tr></thead><tbody>${e.students.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.roll)}</td><td>${score(e,s)} / ${e.questions.reduce((a,q)=>a+q.max,0)}</td><td>${esc(s.overall||'—')}</td><td><span class="pill ${s.completed?'good':'warn'}">${s.completed?'সম্পন্ন':'অসম্পূর্ণ'}</span></td><td class="no-print"><button class="secondary" onclick="openStudent('${e.id}','${s.id}')">খুলুন</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">এই পরীক্ষায় শিক্ষার্থী নেই।</div>'}
+function openStudent(eid,sid){$('evalExam').value=eid;loadEvalStudents();$('evalStudent').value=sid;renderEvaluation();go('evaluate')}
+function renderReport(){let e=exam(selected('reportExam'));if(!e){$('reportContent').innerHTML='<div class="empty">পরীক্ষা নির্বাচন করুন।</div>';return}$('reportContent').innerHTML=`<div class="muted">${esc(e.name)} • ${esc(e.cls)} • ${esc(e.subject)}</div><div style="overflow:auto;margin-top:12px"><table><thead><tr><th>রোল</th><th>নাম</th><th>মোট নম্বর</th><th>সামগ্রিক মন্তব্য</th><th>অবস্থা</th></tr></thead><tbody>${e.students.map(s=>`<tr><td>${esc(s.roll)}</td><td>${esc(s.name)}</td><td>${score(e,s)} / ${e.questions.reduce((a,q)=>a+q.max,0)}</td><td>${esc(s.overall||'—')}</td><td>${s.completed?'সম্পন্ন':'অসম্পূর্ণ'}</td></tr>`).join('')}</tbody></table></div>`}
+function printReport(){let e=exam(selected('reportExam'));if(!e)return;let w=window.open('','_blank');if(!w)return alert('পপ-আপ অনুমতি দিন।');w.document.write(`<html lang="bn"><meta charset="utf-8"><title>পরীক্ষার রিপোর্ট</title><style>body{font-family:Arial,sans-serif;padding:20px;color:#17231c}h2,p{text-align:center}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #999;padding:7px;text-align:left}th{background:#eee}@media print{.page{break-after:page}}</style><h2>ইসলাহুল উম্মাহ মাদরাসা</h2><p>${esc(e.name)} | শ্রেণি: ${esc(e.cls)} | বিষয়: ${esc(e.subject)}</p>${e.students.map(s=>`<div class="page"><h3>শিক্ষার্থীর মূল্যায়নপত্র</h3><p>নাম: ${esc(s.name)} &nbsp; রোল: ${esc(s.roll)}</p><table><tr><th>প্রশ্ন</th><th>প্রাপ্ত নম্বর</th><th>অবস্থা</th><th>মন্তব্য</th></tr>${e.questions.map((q,i)=>`<tr><td>${i+1}. ${esc(q.text)}</td><td>${s.answers[q.id]?.mark??'—'} / ${q.max}</td><td>${esc(s.answers[q.id]?.status||'—')}</td><td>${esc(s.answers[q.id]?.comment||'—')}</td></tr>`).join('')}<tr><th colspan="1">মোট নম্বর</th><th colspan="3">${score(e,s)} / ${e.questions.reduce((a,q)=>a+q.max,0)}</th></tr></table><p>সামগ্রিক মন্তব্য: ${esc(s.overall||'—')}</p><p style="text-align:right;margin-top:45px">পরীক্ষকের স্বাক্ষর: __________________</p></div>`).join('')}<script>window.onload=()=>window.print()<\/script></html>`);w.document.close()}
+function downloadCSV(){let e=exam(selected('reportExam'));if(!e)return;let rows=[['রোল','নাম','মোট নম্বর','সামগ্রিক মন্তব্য','অবস্থা'],...e.students.map(s=>[s.roll,s.name,score(e,s),s.overall||'',s.completed?'সম্পন্ন':'অসম্পূর্ণ'])];let csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='oral-exam-results.csv';a.click();URL.revokeObjectURL(a.href)}
+['dashExam','questionExam','studentExam','studentListExam','evalExam','evalStudent','reportExam'].forEach(id=>$(id).addEventListener('change',()=>{if(id==='dashExam')renderDash();if(id==='questionExam')renderQuestions();if(id==='studentListExam')renderStudents();if(id==='evalExam'||id==='evalStudent')loadEvalStudents();if(id==='reportExam')renderReport()}));
+refresh();
+</script><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(()=>{});}</script></body></html>
